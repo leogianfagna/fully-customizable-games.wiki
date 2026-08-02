@@ -9,17 +9,17 @@ Use this wiki as the administrator and configurator guide. It focuses on install
 ## Recommended Reading Order
 
 1. [Getting Started](https://github.com/leogianfagna/fully-customizable-games/wiki/Getting-Started)
-2. [Configuration Files](https://github.com/leogianfagna/fully-customizable-games/wiki/Configuration-Files.md)
-3. [Games](https://github.com/leogianfagna/fully-customizable-games/wiki/Games.md)
-4. [Maps and Map Settings](https://github.com/leogianfagna/fully-customizable-games/wiki/Maps-and-Map-Settings.md)
-5. [X1 Duels](https://github.com/leogianfagna/fully-customizable-games/wiki/X1-Duels.md)
-6. [Commands and Permissions](https://github.com/leogianfagna/fully-customizable-games/wiki/Commands-and-Permissions.md)
-7. [Voting and Multi-Server](https://github.com/leogianfagna/fully-customizable-games/wiki/Voting-and-Multi-Server.md)
-8. [Visual Anonymity](https://github.com/leogianfagna/fully-customizable-games/wiki/Visual-Anonymity.md)
-9. [Event Statistics and Database](https://github.com/leogianfagna/fully-customizable-games/wiki/Event-Statistics-and-Database.md)
-10. [Leaderboards](https://github.com/leogianfagna/fully-customizable-games/wiki/Leaderboards.md)
-11. [Placeholders and Messages](https://github.com/leogianfagna/fully-customizable-games/wiki/Placeholders-and-Messages.md)
-12. [Troubleshooting](https://github.com/leogianfagna/fully-customizable-games/wiki/Troubleshooting.md)
+2. [Configuration Files](https://github.com/leogianfagna/fully-customizable-games/wiki/Configuration-Files)
+3. [Games](https://github.com/leogianfagna/fully-customizable-games/wiki/Games)
+4. [Maps and Map Settings](https://github.com/leogianfagna/fully-customizable-games/wiki/Maps-and-Map-Settings)
+5. [X1 Duels](https://github.com/leogianfagna/fully-customizable-games/wiki/X1-Duels)
+6. [Commands and Permissions](https://github.com/leogianfagna/fully-customizable-games/wiki/Commands-and-Permissions)
+7. [Voting and Multi-Server](https://github.com/leogianfagna/fully-customizable-games/wiki/Voting-and-Multi-Server)
+8. [Visual Anonymity](https://github.com/leogianfagna/fully-customizable-games/wiki/Visual-Anonymity)
+9. [Event Statistics and Database](https://github.com/leogianfagna/fully-customizable-games/wiki/Event-Statistics-and-Database)
+10. [Leaderboards](https://github.com/leogianfagna/fully-customizable-games/wiki/Leaderboards)
+11. [Placeholders and Messages](https://github.com/leogianfagna/fully-customizable-games/wiki/Placeholders-and-Messages)
+12. [Troubleshooting](https://github.com/leogianfagna/fully-customizable-games/wiki/Troubleshooting)
 
 ## What Fully customized events Includes
 
