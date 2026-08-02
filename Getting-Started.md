@@ -28,11 +28,11 @@ This guide walks through the normal setup path for a server administrator.
 /fce config setexit
 ```
 
-3. **Create or edit at least one map:** You should follow [this guide](Maps-and-Map-Settings.md).
+3. **Create or edit at least one map:** You should follow [this guide](https://github.com/leogianfagna/fully-customizable-games/wiki/Maps-and-Map-Settings).
 
-4. **Create or edit at least one game** in `games/`: You should follow [this guide](Games.md).
+4. **Create or edit at least one game** in `games/`: You should follow [this guide](https://github.com/leogianfagna/fully-customizable-games/wiki/Games).
 
-5. **Customize and configure the plugin settings:** Review the global configuration, command whitelist, item names, messages, voting options, and feature toggles in the [Configuration Files](Configuration-Files.md) guide.
+5. **Customize and configure the plugin settings:** Review the global configuration, command whitelist, item names, messages, voting options, and feature toggles in the [Configuration Files](https://github.com/leogianfagna/fully-customizable-games/wiki/Configuration-Files) guide.
 
 6. Validate the setup.
 
