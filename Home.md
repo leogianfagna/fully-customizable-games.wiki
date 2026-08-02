@@ -1,5 +1,3 @@
-# Fully customized events Wiki
-
 Fully customized events is a Paper 1.21.x event plugin for Minecraft servers. It manages the full event lifecycle: lobby, player queue, arena preparation, match rules, simultaneous duels, spectators, rewards, cleanup, optional voting, and optional multi-server Redis integration.
 
 Fully customized events is built to keep events fresh for both staff and players. A single event can be connected to multiple maps through manual starts or the voting system, giving your server unlimited rotation possibilities instead of repeating the same arena every time.
@@ -10,16 +8,15 @@ Use this wiki as the administrator and configurator guide. It focuses on install
 
 1. [Getting Started](https://github.com/leogianfagna/fully-customizable-games/wiki/Getting-Started)
 2. [Configuration Files](https://github.com/leogianfagna/fully-customizable-games/wiki/Configuration-Files)
-3. [Games](https://github.com/leogianfagna/fully-customizable-games/wiki/Games)
-4. [Maps and Map Settings](https://github.com/leogianfagna/fully-customizable-games/wiki/Maps-and-Map-Settings)
-5. [X1 Duels](https://github.com/leogianfagna/fully-customizable-games/wiki/X1-Duels)
-6. [Commands and Permissions](https://github.com/leogianfagna/fully-customizable-games/wiki/Commands-and-Permissions)
-7. [Voting and Multi-Server](https://github.com/leogianfagna/fully-customizable-games/wiki/Voting-and-Multi-Server)
-8. [Visual Anonymity](https://github.com/leogianfagna/fully-customizable-games/wiki/Visual-Anonymity)
-9. [Event Statistics and Database](https://github.com/leogianfagna/fully-customizable-games/wiki/Event-Statistics-and-Database)
-10. [Leaderboards](https://github.com/leogianfagna/fully-customizable-games/wiki/Leaderboards)
-11. [Placeholders and Messages](https://github.com/leogianfagna/fully-customizable-games/wiki/Placeholders-and-Messages)
-12. [Troubleshooting](https://github.com/leogianfagna/fully-customizable-games/wiki/Troubleshooting)
+3. [Commands and Permissions](https://github.com/leogianfagna/fully-customizable-games/wiki/Commands-and-Permissions)
+4. [Placeholders and Messages](https://github.com/leogianfagna/fully-customizable-games/wiki/Placeholders-and-Messages)
+5. [Games](https://github.com/leogianfagna/fully-customizable-games/wiki/Games)
+6. [Maps and Map Settings](https://github.com/leogianfagna/fully-customizable-games/wiki/Maps-and-Map-Settings)
+7. [Visual Anonymity](https://github.com/leogianfagna/fully-customizable-games/wiki/Visual-Anonymity)
+8. [Event Statistics and Database](https://github.com/leogianfagna/fully-customizable-games/wiki/Event-Statistics-and-Database)
+9. [Leaderboards](https://github.com/leogianfagna/fully-customizable-games/wiki/Leaderboards)
+10. [Voting and Multi-Server](https://github.com/leogianfagna/fully-customizable-games/wiki/Voting-and-Multi-Server)
+11. [X1 Duels](https://github.com/leogianfagna/fully-customizable-games/wiki/X1-Duels)
 
 ## What Fully customized events Includes
 
