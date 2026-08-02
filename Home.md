@@ -8,18 +8,18 @@ Use this wiki as the administrator and configurator guide. It focuses on install
 
 ## Recommended Reading Order
 
-1. [Getting Started](Getting-Started.md)
-2. [Configuration Files](Configuration-Files.md)
-3. [Games](Games.md)
-4. [Maps and Map Settings](Maps-and-Map-Settings.md)
-5. [X1 Duels](X1-Duels.md)
-6. [Commands and Permissions](Commands-and-Permissions.md)
-7. [Voting and Multi-Server](Voting-and-Multi-Server.md)
-8. [Visual Anonymity](Visual-Anonymity.md)
-9. [Event Statistics and Database](Event-Statistics-and-Database.md)
-10. [Leaderboards](Leaderboards.md)
-11. [Placeholders and Messages](Placeholders-and-Messages.md)
-12. [Troubleshooting](Troubleshooting.md)
+1. [Getting Started](https://github.com/leogianfagna/fully-customizable-games/wiki/Getting-Started.md)
+2. [Configuration Files](https://github.com/leogianfagna/fully-customizable-games/wiki/Configuration-Files.md)
+3. [Games](https://github.com/leogianfagna/fully-customizable-games/wiki/Games.md)
+4. [Maps and Map Settings](https://github.com/leogianfagna/fully-customizable-games/wiki/Maps-and-Map-Settings.md)
+5. [X1 Duels](https://github.com/leogianfagna/fully-customizable-games/wiki/X1-Duels.md)
+6. [Commands and Permissions](https://github.com/leogianfagna/fully-customizable-games/wiki/Commands-and-Permissions.md)
+7. [Voting and Multi-Server](https://github.com/leogianfagna/fully-customizable-games/wiki/Voting-and-Multi-Server.md)
+8. [Visual Anonymity](https://github.com/leogianfagna/fully-customizable-games/wiki/Visual-Anonymity.md)
+9. [Event Statistics and Database](https://github.com/leogianfagna/fully-customizable-games/wiki/Event-Statistics-and-Database.md)
+10. [Leaderboards](https://github.com/leogianfagna/fully-customizable-games/wiki/Leaderboards.md)
+11. [Placeholders and Messages](https://github.com/leogianfagna/fully-customizable-games/wiki/Placeholders-and-Messages.md)
+12. [Troubleshooting](https://github.com/leogianfagna/fully-customizable-games/wiki/Troubleshooting.md)
 
 ## What Fully customized events Includes
 
