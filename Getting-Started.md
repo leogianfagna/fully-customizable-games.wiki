@@ -1,5 +1,3 @@
-# Getting Started
-
 This guide walks through the normal setup path for a server administrator.
 
 > [!TIP]
