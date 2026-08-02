@@ -8,7 +8,7 @@ Use this wiki as the administrator and configurator guide. It focuses on install
 
 ## Recommended Reading Order
 
-1. [Getting Started](https://github.com/leogianfagna/fully-customizable-games/wiki/Getting-Started.md)
+1. [Getting Started](https://github.com/leogianfagna/fully-customizable-games/wiki/Getting-Started)
 2. [Configuration Files](https://github.com/leogianfagna/fully-customizable-games/wiki/Configuration-Files.md)
 3. [Games](https://github.com/leogianfagna/fully-customizable-games/wiki/Games.md)
 4. [Maps and Map Settings](https://github.com/leogianfagna/fully-customizable-games/wiki/Maps-and-Map-Settings.md)
