@@ -1,8 +1,8 @@
-Fully customized events can run community chat voting to choose the next event and then the map for that event.
+Fully customized events can run community chat voting to choose the next event and then the map for that event. You can define schedulers to start votes automatically.
 
-The server that starts the vote is always the owner of that vote and always runs the selected event. A vote can be started by scheduler or by `/fce vote start <schedule>`.
+These votes can be displayed across multiple servers if you want to support a proxy setup. This allows you to create a dedicated event server and share its events with multiple other servers.
 
-Redis is optional for local voting. It is required only when the vote should appear on other servers through `voting.broadcast_servers`.
+The community first votes on which event to play, then chooses the map. This creates great variety and keeps the experience fresh. All voting options can be fully configured by you.
 
 ## Voting Flow
 
@@ -36,86 +36,87 @@ flowchart TD
     localStart --> callToEvent
 ```
 
-## Enable Local Voting
+## Single server configuration
 
-For a single server, Redis is not required:
+For a single server (local voting), Redis is not required. Keep this in `voting.yml`:
 
 ```yaml
 voting:
   enabled: true
   broadcast_servers: []
-
-multi_server:
-  server_id: events
 ```
 
-`multi_server.server_id` is the stable id of this server for Redis features.
+## Multi server configuration
 
-## Broadcast a Vote to Other Servers
+For this to work, we need one server that will host the event, while votes, broadcasts, and rewards are distributed to the other servers. To enable this setup, configure Redis in `game_config.yml` on **every involved server** and use the SAME strong `redis.shared_secret`.
 
-To show the vote on other servers, enable Redis in `game_config.yml` on every involved server and use the same strong `redis.shared_secret`.
+### Server hosting the event
 
-On the server that will run the event:
+This is the server that will run the event. It can be any server or a dedicated event server. First, enable voting in `voting.yml`:
+
+```yaml
+voting:
+  enabled: true
+```
+
+Now, to send the vote to other servers, add all desired servers to the list:
 
 ```yaml
 voting:
   enabled: true
   broadcast_servers:
-    - skyblock
     - survival
     - factions
-    - events
-
-multi_server:
-  server_id: events
+    - skyblock
 ```
 
-The owner server always displays its own vote, even if it is not listed. Listing it is harmless.
+This means that these 3 servers will receive the vote started on the event server. Next, we need to define:
 
-Use `broadcast_servers: ["*"]` if every connected Fully customized events server should display the vote.
+- Which servers should receive broadcasts announcing the winners. Example: `survival`, `factions`, `skyblock`, and `lobby`.
+- Which server should deliver the reward to the winner. Example: `survival`.
 
-On each receiving server:
+These settings are configured in `game_config.yml`:
 
-```yaml
-voting:
-  enabled: false
-
+```yml
 multi_server:
-  server_id: skyblock
+  server_id: events
+  receive_votes: false
+  reward_server_id: survival
+  bonus_winner_announcement_servers:
+    - survival
+    - factions
+    - skyblock
+    - lobby
+```
+
+### Server/servers receiving the vote
+
+These servers only need to configure the `multi_server` section in `game_config.yml`, setting their server id and enabling vote reception. This id must match the one specified by the other server.
+
+```yml
+multi_server:
+  server_id: survival
   receive_votes: true
+```
+
+In addition, there is `call_to_event`. This is an optional command feature that runs on this server at the exact moment the event preparation starts on the other server. A useful setup is to add commands that play a sound, broadcast a message to players, and display a title.
+
+```yml
+multi_server:
   call_to_event:
     enabled: true
     commands:
-      - "say Event {game} on {map} starts in {seconds}s."
+      - "playsound minecraft:block.note_block.pling master @a ~ ~ ~ 1 1"
+      - "broadcast &6An event is starting! &e{game} &6on &e{map}&6!"
+      - "title @a title {\"text\":\"Event starting!\",\"color\":\"gold\"}"
 ```
 
-Remote servers do not need the voted events or maps in their local `games/` or `maps/` files. The owner sends the option ids and display names in the signed Redis vote state. Remote players can click the chat options or run `/fce vote <number>`; their votes are sent back to the owner.
-
-## Expected Multi-Server Scenario
-
-Example network:
-
-- `events`
-- `skyblock`
-- `survival`
-- `factions`
-
-Only `events` has the event and map YAML files for the vote.
-
-When `events` starts a vote with `voting.broadcast_servers` targeting the four servers:
-
-1. The event vote appears on `events`, `skyblock`, `survival`, and `factions`.
-2. Option names are correct everywhere because `events` sends the names.
-3. Players on any targeted server vote with chat clicks or `/fce vote <number>`.
-4. The owner, `events`, counts all votes.
-5. The map vote also appears everywhere with names supplied by `events`.
-6. When voting ends, `events` starts event preparation locally.
-7. Only after `events` confirms that event preparation started, targeted servers may run `multi_server.call_to_event.commands`.
-8. Each targeted server runs those commands only if `multi_server.receive_votes: true` and `multi_server.call_to_event.enabled: true` are configured locally on that server.
+> [!IMPORTANT]
+> The `call_to_event` commands may run multiple times. The frequency is controlled by the server hosting the vote through `reminder_seconds` and `call_to_event_seconds`.
 
 ## Schedules
 
-Schedules are defined in `voting.schedules`. Each schedule chooses:
+Fixed schedules are defined in `voting.schedules`. Each schedule chooses:
 
 - Weekdays and times.
 - The event ids that may appear.
@@ -140,22 +141,70 @@ voting:
         - quake
 ```
 
-## Allowed Maps Per Event
+Loops are defined in `voting.loops`. The recommended mode is cron-like: set `hour` to a clock expression and `minute` to clock minutes from `0` to `59`. `hour` and `minute` accept `*`, lists, ranges, and steps, such as `"*"`, `"13-17"`, `"9,12,18"`, `"*/2"`, or `"0,30"`.
 
-The owner server uses this list to build map options and validates the selected result before starting the event.
+For example, this runs every full hour. If the server restarts at 14:10, the next run is 15:00.
 
 ```yaml
 voting:
-  maps_by_event:
-    deathmatch:
-      - arena_1
-      - arena_2
-    soccer:
-      - soccer_map
-      - world_cup
+  loops:
+    every_hour:
+      enabled: true
+      hour: "*"
+      minute: 0
+      event_options: 4
+      online_players_required: 0
+      event_pool:
+        - deathmatch
+        - teams_deathmatch
+        - splegg
+        - quake
+
+    afternoon_every_30_minutes:
+      enabled: true
+      hour: "13-17"
+      minute: "0,30"
+      event_options: 4
+      online_players_required: 0
+      event_pool:
+        - deathmatch
+        - teams_deathmatch
+        - splegg
+        - quake
 ```
 
-If an event has no `maps_by_event` entry, the vote falls back to the map configured in that event's `games/<id>.yml`.
+For a vote every 15 minutes, use steps in the minute field:
+
+```yaml
+voting:
+  loops:
+    every_15_minutes:
+      enabled: true
+      hour: "*"
+      minute: "*/15"
+      event_options: 3
+      online_players_required: 0
+      event_pool:
+        - teams_deathmatch
+        - splegg
+        - quake
+```
+
+If multiple schedules or loops match the same minute, only one vote is opened. Priority follows the YAML order from top to bottom: `voting.schedules` entries are checked first, then `voting.loops`. Inside each section, the entry listed higher wins. In the example above, `every_15_minutes` wins over `every_3_hours` at 12:00, 15:00, 18:00, and so on.
+
+## Map Options Per Event
+
+Map options come from each event's `games/<id>.yml` file. Configure every allowed map in the game's `maps` list:
+
+```yaml
+game_type: DEATHMATCH
+name: Deathmatch
+maps:
+  - arena_1
+  - arena_2
+```
+
+The owner server builds the map vote from that list. If the list has more entries than `voting.map_options`, the visible options are chosen randomly for that vote.
 
 ## Timezone
 
@@ -167,27 +216,3 @@ voting:
 ```
 
 If invalid, Fully customized events logs a warning and falls back to `America/Sao_Paulo`.
-
-## Safety Features
-
-- Redis messages for mirrored votes and remote vote casts are signed with `redis.shared_secret`.
-- Remote `CALL_TO_EVENT` state includes a signed event-start confirmation and is ignored without it.
-- Remote broadcast targets require Redis and a strong shared secret.
-- Remote servers ignore votes not targeted to their `multi_server.server_id`.
-- The owner ignores stale, malformed, wrongly signed, wrong-phase, wrong-target, and invalid-option vote messages.
-- A server does not overwrite an already active different vote with a remote vote.
-- Scheduler locks are scoped by owner `multi_server.server_id`, so different event servers can run their own votes independently.
-
-## Multi-Server Rewards and Announcements
-
-Redis can also deliver rewards or winner announcements across servers. These features are configured in `game_config.yml` under `multi_server`.
-
-```yaml
-multi_server:
-  server_id: survival
-  reward_server_id: survival
-  bonus_winner_announcement_servers:
-    - lobby-1
-```
-
-The current server id for these features is `multi_server.server_id`.
