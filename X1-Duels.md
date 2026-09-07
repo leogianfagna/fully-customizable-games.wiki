@@ -23,6 +23,8 @@ The target player receives an invite and can answer with:
 
 When accepted, both players are moved through the global lobby location from `game_config.yml`. Because the duel already has exactly two players, the lobby countdown is automatically skipped and the match starts as soon as both players are ready online.
 
+Pending duel invitations do not restrict player actions. While an accepted duel is still in its lobby/pre-start state, all preparation actions from `game_config.yml` are blocked; this is not customizable through `preparation_cancel_actions` because X1 starts immediately after both players are ready.
+
 During the fight, the first player eliminated loses and the other player wins. If a player uses `/x1 leave`, `/exit`, `/sair`, or disconnects during a running duel, the other player wins by forfeit or quit.
 
 ## Arenas
@@ -113,22 +115,3 @@ The duel service blocks overlapping states:
 - If two pending invites target the same arena, the first accepted invite reserves it; later accepts for that arena are rejected.
 - Players currently inside an event queue, event match, or event spectator context cannot start or accept X1.
 - Commands are restricted during active X1 context, using the same bypass permission `fce.commands.bypass`. Native X1 and exit commands remain allowed.
-
-## Commands
-
-```text
-/x1 <player> <arena> <kit>
-/x1 challenge <player> <arena> <kit>
-/x1 accept
-/x1 deny
-/x1 leave
-/x1 arenas
-/x1 kits
-```
-
-Aliases:
-
-```text
-/duel
-/duelo
-```
