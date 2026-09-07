@@ -6,8 +6,6 @@ This guide walks through the normal setup path for a server administrator.
 ## Requirements
 
 - Paper 1.21.x.
-- Java compatible with your Paper version.
-- The Fully customized events plugin jar in the server `plugins/` folder.
 - Optional: ProtocolLib for visual name/skin disguise.
 - Optional: PlaceholderAPI for `%fce_*%` placeholders.
 - Optional: Redis for voting across servers, pending rewards, and winner announcements. Persistent map backups use local SQLite automatically.
@@ -48,7 +46,7 @@ Fix any reported errors before running events with players.
 /fce start elimination
 ```
 
-Or start with a specific map:
+Without a map argument, the event uses the first id in its `maps` list. To start with a specific map:
 
 ```text
 /fce start elimination arena_1
