@@ -14,14 +14,5 @@ Leaderboard commands are documented in [Commands and Permissions](https://github
 
 If Citizens is installed on the server, Fully customized events creates a real player NPC. If Citizens is not installed, the plugin uses a lightweight native ArmorStand statue with the winner's player head.
 
-The ArmorStand fallback is static, has no AI, and is protected from damage and item manipulation. It is intended as a low-overhead display for servers that only need a decorative winner statue.
+Skins are resolved through player profiles. Premium players can keep their head texture while offline when Paper can resolve or cache their profile. Offline-mode networks can still depend on the server skin cache or skin plugins such as **SkinsRestorer**.
 
-Skins are resolved through player profiles. Premium players can keep their head texture while offline when Paper can resolve or cache their profile. Offline-mode networks can still depend on the server skin cache or skin plugins such as SkinsRestorer.
-
-## Overall Statistics
-
-The `OVERALL` leaderboard uses global statistics, combining all event types:
-
-- top winner
-- top participant
-- top MVP
